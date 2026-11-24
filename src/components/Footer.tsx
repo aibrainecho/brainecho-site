@@ -34,7 +34,6 @@ export default function Footer() {
             <h4 className="mb-4 text-sm font-semibold" style={{ color: "#1e293b" }}>Contact</h4>
             <ul className="space-y-2 text-sm" style={{ color: "#64748B" }}>
               <li>info@brainecho.kr</li>
-              <li>83 Songi-ro, Songpa-gu, Seoul, Korea</li>
             </ul>
           </div>
         </div>
