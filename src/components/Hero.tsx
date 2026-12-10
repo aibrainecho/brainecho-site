@@ -20,7 +20,7 @@ const pillars = [
 const stats = [
   { value: "14+", label: "AI 플랫폼·시스템", color: "#0047AB" },
   { value: "200+", label: "Global Studies", color: "#0047AB" },
-  { value: "7", label: "IP (특허·상표)", color: "#0047AB" },
+  { value: "8", label: "IP (특허·상표)", color: "#0047AB" },
   { value: "35", label: "MOU 연계 35개국", color: "#0047AB" },
 ];
 

@@ -18,14 +18,16 @@ const sciFoundation = [
 const kpis = [
   { value: "200+", label: "Global Studies", sub: "BMJ · Nature · JMIR" },
   { value: "$5.4B", label: "Global TAM 2035", sub: "Voice Biomarker Market" },
-  { value: "3+4", label: "IP Portfolio", sub: "Patents + Trademarks" },
+  { value: "3+5", label: "IP Portfolio", sub: "Patents + Trademarks" },
   { value: "6", label: "Certifications", sub: "Venture · Lab · ISO" },
 ];
 
+// 표시 규칙: [유형] 제목 연도 — 수평 1행 나열, 출원/등록 번호는 표시하지 않음(데이터로만 보관)
 const ipList = [
-  { type: "특허출원", no: "No.10-2026-0085", title: "생체 신호 분석 기반 개인화 폐루프 뇌파 동조 시스템", yr: "2026.05", color: "#0047AB" },
-  { type: "특허등록", no: "No.10-2298", title: "스마트폰을 이용한 목소리 질환 조기진단 시스템 및 방법", yr: "2026.05", color: "#0047AB" },
-  { type: "특허등록", no: "No.10-1908", title: "머신러닝을 통해 환경변수 영향을 개선한 음성 질환 진단 시스템", yr: "2026.05", color: "#0047AB" },
+  { type: "특허출원", no: "10-2026-0085", title: "생체 신호 분석 기반 개인화 폐루프 뇌파 동조 시스템", yr: "2026.05", color: "#0047AB" },
+  { type: "특허등록", no: "10-2298", title: "스마트폰을 이용한 목소리 질환 조기진단 시스템 및 방법", yr: "2026.05", color: "#0047AB" },
+  { type: "특허등록", no: "10-1908", title: "머신러닝을 통해 환경변수 영향을 개선한 음성 질환 진단 시스템", yr: "2026.05", color: "#0047AB" },
+  { type: "상표출원", no: "40-2026-0261639", title: "AI 기반 디지털 헬스케어 사업 확장을 위한 핵심 브랜드 상표 출원", yr: "2026.12", color: "#0047AB" },
   { type: "상표등록", no: "제40-2490호", title: "AI 플랫폼 사업 Class 42 소프트웨어 솔루션", yr: "2026.04", color: "#0047AB" },
   { type: "상표등록", no: "제40-2166호", title: "AI 플랫폼 사업 및 브랜드 지식재산권(IP)", yr: "2026.04", color: "#0047AB" },
 ];
@@ -66,7 +68,7 @@ export default function Evidence() {
             <span className="gradient-text">Research Foundation</span> & IP Portfolio
           </h2>
           <p className="section-subtitle mx-auto">
-            200+ Global Studies · 3 Patents · 4 Trademarks · 6 Certifications — scientific credibility and proprietary technology.
+            200+ Global Studies · 3 Patents · 5 Trademarks · 6 Certifications — scientific credibility and proprietary technology.
           </p>
         </div>
 
@@ -98,28 +100,25 @@ export default function Evidence() {
             <div className="mb-4 text-xs font-bold tracking-widest" style={{ color: "#0047AB" }}>
               // 특허·상표·IP 현황
             </div>
-            <div className="space-y-3">
+            <div className="space-y-2">
               {ipList.map((ip) => (
-                <div key={ip.no} className="rounded-xl p-4"
+                <div key={ip.no}
+                  className="flex flex-wrap items-baseline gap-x-2 gap-y-1 rounded-lg px-4 py-3"
                   style={{
                     background: "#ffffff",
                     border: "1px solid #e2e8f0",
-                    boxShadow: "0 1px 3px rgba(0,0,0,0.04)",
                     borderLeft: `3px solid ${ip.color}`,
+                    boxShadow: "0 1px 3px rgba(0,0,0,0.04)",
                   }}>
-                  <div className="mb-2 flex items-center justify-between">
-                    <span className="rounded px-2 py-0.5 text-[10px] font-bold"
-                      style={{
-                        background: `${ip.color}0D`,
-                        border: `1px solid ${ip.color}33`,
-                        color: ip.color,
-                      }}>
-                      {ip.type}
-                    </span>
-                    <span className="text-[11px]" style={{ color: "#94A3B8" }}>{ip.yr}</span>
-                  </div>
-                  <div className="text-sm font-bold mb-1" style={{ color: "#1e293b" }}>{ip.no}</div>
-                  <div className="text-xs leading-relaxed" style={{ color: "#64748B" }}>{ip.title}</div>
+                  <span className="shrink-0 text-xs font-bold" style={{ color: ip.color }}>
+                    [{ip.type}]
+                  </span>
+                  <span className="min-w-0 flex-1 text-sm font-medium leading-relaxed" style={{ color: "#334155" }}>
+                    {ip.title}
+                  </span>
+                  <span className="shrink-0 text-[11px] tabular-nums" style={{ color: "#94A3B8" }}>
+                    {ip.yr}
+                  </span>
                 </div>
               ))}
             </div>
