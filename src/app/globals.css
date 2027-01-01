@@ -82,6 +82,11 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes nyWaveDrift {
+  0% { transform: translateX(-6px); }
+  100% { transform: translateX(6px); }
+}
+
 * {
   border-color: color-mix(in srgb, currentColor 10%, transparent);
 }
