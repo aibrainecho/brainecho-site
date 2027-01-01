@@ -7,6 +7,7 @@ import Services from "@/components/Services";
 import Evidence from "@/components/Evidence";
 import NoticeSection from "@/components/NoticeSection";
 import Footer from "@/components/Footer";
+import NewYearPopup from "@/components/NewYearPopup";
 
 export default function Home() {
   return (
@@ -20,6 +21,7 @@ export default function Home() {
       <Evidence />
       <NoticeSection />
       <Footer />
+      <NewYearPopup />
     </main>
   );
 }

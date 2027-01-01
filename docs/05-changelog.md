@@ -2,6 +2,18 @@
 
 버전 태그(vX.Y.Z)와 1:1 대응됩니다. `git tag -l -n` 으로 각 버전 요약을 즉시 확인할 수 있습니다.
 
+## v4.3.0 — 2027-01-01
+- [추가] **2027 새해 인사 팝업** — `src/components/NewYearPopup.tsx` (page.tsx 하단 마운트)
+  - 카피: “2027 NEW YEAR GREETING” / “2027, 기술과 생태가 공존하는 내일” / “(주)브레인에코는 신뢰할 수 있는 AI 역량으로 지속 가능한 성장을 만들어가겠습니다. 새해 복 많이 받으세요.” / “2027. 01”
+  - 비주얼: 브랜드 블루(#0047AB)→틸(#00BFA5)→그린 웨이브 SVG(외부 라이브러리 0), "내일" 틸 포인트
+  - 노출 기간: 2027-01-01 ~ 2027-01-31 (KST) — 기간 외 자동 미노출
+  - “오늘 하루 보지 않기” → `localStorage["brainecho-newyear-2027-hidden"]`에 당일(KST) 날짜 저장 → 자정 경과 후 재노출, 저장소 차단 환경에서도 정상 노출
+  - 접근성: `role="dialog"` + `aria-modal` + `aria-labelledby/describedby`, 포커스 트랩·ESC 닫기·포커스 복원, 배경 스크롤 잠금, 키보드 포커스 링
+  - 모션: `prefers-reduced-motion` 시 전환·웨이브 모션 정지(BAOS-MOTION-001), 외부 의존성 0
+  - 반응형: 모바일 358px 폭 수용, 카드 `overflow-hidden` + 내부 스크롤로 짧은 뷰포트 대응
+- [검증] **팝업 전용 동작 검증 스크립트** `scripts/ny-popup-verify.cjs` — 9/9 통과 (노출·문구·스크롤 잠금·ESC·오늘 하루 보지 않기·재방문 미노출·모바일 수용·reduced-motion·콘솔 에러 0)
+- [참고] 기존 Hero `WaveBars`의 하이드레이션 경고(개발 모드)는 본 변경과 무관한 사전 존재 이슈 — 미수정
+
 ## v4.2.3 — 2026-12-10
 - [수정] **IP 현황(Evidence) 기간별 정렬** — 유형 묶음 순서 → 연도 기준 최신순(내림차순) 나열
   - `ipList.sort((a,b) => b.yr.localeCompare(a.yr))` 적용 (동일 연도는 기존 순서 유지)
