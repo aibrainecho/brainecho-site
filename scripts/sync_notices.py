@@ -15,16 +15,20 @@ import subprocess
 import sys
 from datetime import datetime
 
-SITE_DIR = os.path.expanduser("~/brainecho-site")
+SITE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_FILE = os.path.join(SITE_DIR, "data", "notices.json")
 OUT_FILE = os.path.join(SITE_DIR, "out", "notices.json")
 CF_PROJECT = "brainecho-website"
 
-DB_NAME = "stock_platform_dev"
+DB_NAME = os.environ.get("NOTICE_DB_NAME")
 
 
 def load_pg_notices() -> list[dict]:
     """PostgreSQL notice_board 테이블에서 공지 목록 조회"""
+    if not DB_NAME:
+        print("[ERROR] NOTICE_DB_NAME 환경변수를 설정하세요", file=sys.stderr)
+        sys.exit(1)
+
     import psycopg2
 
     try:

@@ -2,7 +2,7 @@
 
 ## 1. 복원할 버전 확인 (필수)
 ```bash
-cd ~/brainecho-site
+cd <저장소 폴더>
 git fetch --tags
 git tag -l -n              # 모든 버전 + 한 줄 요약
 cat docs/05-changelog.md   # 상세 변경 이력 (버전별 추가/수정/삭제)
@@ -12,15 +12,13 @@ cat docs/05-changelog.md   # 상세 변경 이력 (버전별 추가/수정/삭�
 ```bash
 ./scripts/restore.sh                   # 복원 가능한 버전 목록
 ./scripts/restore.sh v3.0.0            # 복원 + 빌드
-./scripts/restore.sh v3.0.0 --deploy   # 복원 + 빌드 + Cloudflare Pages 배포
 ```
 
 ## 3. 복원 실행 — 수동
 ```bash
-cd ~/brainecho-site
+cd <저장소 폴더>
 git checkout v3.0.0                    # 원하는 버전으로 전환
 npm ci && npm run build                # 정적 빌드 재생산 (out/)
-npx wrangler pages deploy out --project-name brainecho-website  # 배포 (선택)
 ```
 
 ## 4. 복원 후
@@ -35,5 +33,4 @@ npm run build && npm run start  # 프로덕션 로컬
 ```
 
 ## 배포
-- Cloudflare Pages: `npx wrangler pages deploy out --project-name brainecho-website`
-- Vercel: Git push 후 자동 배포 (배포 실패 시 로컬 `npm run build` 검증 후 재시도)
+- 운영 배포와 롤백 절차는 [개발 워크플로](07-development-workflow.md#4-배포)를 따릅니다.

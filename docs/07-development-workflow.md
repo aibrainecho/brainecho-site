@@ -52,7 +52,7 @@ gh pr merge --squash --delete-branch
 |---|---|
 | 대상 | Cloudflare Pages `brainecho-website` |
 | Production | 태그 `v*.*.*` push → GitHub Actions → Environment `production` 승인 |
-| 로컬 수동 배포 | **불가** (Cloudflare 토큰을 Gateway 환경에서 제거) |
+| 로컬 수동 배포 | 사용하지 않음 (GitHub Actions로만 배포) |
 | 롤백 1순위 | Cloudflare 이전 Production 배포로 복구 |
 
 ## 5. 버전 관리
@@ -61,10 +61,7 @@ gh pr merge --squash --delete-branch
 - `docs/05-changelog.md` 갱신 필수 (태그와 1:1 대응)
 - 복원: `./scripts/restore.sh vX.Y.Z`
 
-## 6. 알려진 한계
+## 6. 주의 사항
 
-| 한계 | 내용 |
-|---|---|
-| ruleset 삭제 가능 | 저장소 소유자 계정은 API로 ruleset을 삭제할 수 있음 → 실수 방지용이지 악의적 우회 방지용이 아님 |
-| 워크플로 파일 수정 | `.github/workflows/**` 변경 PR은 사람이 직접 검토할 것 (CI 약화 방지) |
-| 태그 보호 | 배포 워크플로 도입 시 태그 ruleset 병행 적용 필요 |
+- `.github/workflows/**` 변경 PR은 사람이 직접 검토합니다.
+- 버전 태그 보호 규칙(`release-tags-v`)을 유지합니다.

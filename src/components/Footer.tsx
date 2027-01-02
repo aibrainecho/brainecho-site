@@ -30,7 +30,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div>
+          <div id="contact">
             <h4 className="mb-4 text-sm font-semibold" style={{ color: "#1e293b" }}>Contact</h4>
             <ul className="space-y-2 text-sm" style={{ color: "#64748B" }}>
               <li>info@brainecho.kr</li>
@@ -44,10 +44,6 @@ export default function Footer() {
             <p className="text-sm" style={{ color: "#94A3B8" }}>
               &copy; {new Date().getFullYear()} BrainEcho Co., Ltd. All rights reserved.
             </p>
-            <div className="flex gap-4 text-xs" style={{ color: "#CBD5E1" }}>
-              <a href="#" style={{ color: "inherit" }}>개인정보처리방침</a>
-              <a href="#" style={{ color: "inherit" }}>이용약관</a>
-            </div>
           </div>
         </div>
       </div>

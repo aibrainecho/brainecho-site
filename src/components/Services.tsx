@@ -22,7 +22,7 @@ const businessAreas = [
       { name: "EEG Brainwave Fusion", desc: "음성→뇌파 예측 듀얼 바이오마커" },
     ],
     market: "글로벌 음성 바이오마커 시장 $3.84B(2026) → $7.77B(2031), CAGR 15.15% (Mordor Intelligence)",
-    status: "GVC App V3.0 — 2026 출시 예정",
+    status: "GVC App V3.0 — 출시 예정",
   },
   {
     no: "02",

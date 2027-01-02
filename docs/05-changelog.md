@@ -2,6 +2,13 @@
 
 버전 태그(vX.Y.Z)와 1:1 대응됩니다. `git tag -l -n` 으로 각 버전 요약을 즉시 확인할 수 있습니다.
 
+## 미배포
+- [문서] README·개요·복구·워크플로 문서를 실제 운영 방식(Cloudflare Pages, 태그 배포)에 맞추고 내부 환경 정보 제거
+- [수정] Footer — 연결되지 않은 `개인정보처리방침`·`이용약관` 링크 제거, `Contact` 바로가기 대상 지정
+- [수정] Services — GVC App V3.0의 지난 연도 표기(2026) 삭제
+- [정리] `sync_notices.py` 고정 경로·DB 이름 제거 (`NOTICE_DB_NAME` 환경변수 필요)
+- [정리] 사용하지 않는 `ADMIN_PASSWORD` 예시 제거, `package.json` 버전 4.3.0 정합
+
 ## v4.3.0 — 2027-01-01
 - [추가] **2027 새해 인사 팝업** — `src/components/NewYearPopup.tsx` (page.tsx 하단 마운트)
   - 카피: “2027 NEW YEAR GREETING” / “2027, 기술과 생태가 공존하는 내일” / “(주)브레인에코는 신뢰할 수 있는 AI 역량으로 지속 가능한 성장을 만들어가겠습니다. 새해 복 많이 받으세요.” / “2027. 01”
@@ -60,7 +67,7 @@
   - 03 R&D — 도메인 범용 AI 추론 연구 (전이 표현 추출 · 금융·회계·인사·공공·품질 분석모델 / Representation Learning · Anomaly Detection)
   - 04 CONSULTING — 공공·정책 (B2G 진입 전략 · 재정투자 타당성 · 지방재정 투자심사 / Public Policy · B2G · Governance)
 - [추가] 연혁(History) 섹션 신설 — 기업부설연구소(2025.02) → 벤처인증(2026.03) → 상표(2026.04) → 특허(2026.05) → **AI 핀테크 시스템 개발(빅데이터 분석시스템, 2026.05)** → 홈페이지 리뉴얼(2026.08)
-- [추가] 클라우드코드/오픈클로 프로젝트 분석 결과 반영 — BAOS·BHCM·BSAP·GOV·Project Factory 등 기술사업 매핑, 시장 보완자료(Mordor·GMI 등) 수집
+- [추가] 프로젝트 분석 결과 반영 — BAOS·BHCM·BSAP·GOV·Project Factory 등 기술사업 매핑, 시장 보완자료(Mordor·GMI 등) 수집
 - [수정] About/Hero/Footer/layout 메타데이터 — 4개 사업분야(AX·DX·R&D·CONSULTING) 일관 체계로 업데이트
 - [수정] Technology: AI Core 14+ 시스템 · 4 Business Areas 표현으로 갱신
 - [운영] 베이스라인 태그 `baseline-v3.0.0` 생성 — 업데이트 전 상태(v3.0.0) 복원 기준점 (restore.sh v3.0.0)
